@@ -1,0 +1,25 @@
+module task1(
+	input [7:0] din,
+	output reg [2:0] dout,
+	output reg more_than
+	);
+	
+	always @(din) begin
+		more_than = (|din) && (din != (din & -din));
+	
+		casex (din)
+			8'b1xxxxxxx: dout = 3'b000;
+			8'b01xxxxxx: dout = 3'b001;
+			8'b001xxxxx: dout = 3'b010;
+			8'b0001xxxx: dout = 3'b011;
+			8'b00001xxx: dout = 3'b100;
+			8'b000001xx: dout = 3'b101;
+			8'b0000001x: dout = 3'b110;
+			8'b00000001: dout = 3'b111;
+			default: begin
+				dout = 3'b000;
+			end
+		endcase
+	end
+
+endmodule
